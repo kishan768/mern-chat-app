@@ -7,6 +7,7 @@ export const getUsersForSidebar = async (req, res) => {
     const filterUsers = await User.find({ _id: { $ne: logedInUserId } }).select(
       "-password"
     );
+    // console.log(filterUsers);
     res.status(200).json(filterUsers);
   } catch (error) {
     console.log("Error in getUsersForSidebar: ", error.message);

@@ -1,19 +1,29 @@
 import { TiMessage } from "react-icons/ti";
 import MessageInput from "./MessageInput";
 import Messages from "./Messages";
+import useConversation from "../../zustand/useConversation";
+import { useEffect } from "react";
 
 const MessageContainer = () => {
-  const nocChatSelected = true;
+  const { selectedConversation, setSelectedConversation } = useConversation();
+  useEffect(() => {
+    // cleanup function (unmount)
+    return () => {
+      setSelectedConversation(null);
+    };
+  }, [setSelectedConversation]);
   return (
     <div className="md:min-w-[450px] flex flex-col">
       {/* header  */}
-      {nocChatSelected ? (
+      {!selectedConversation ? (
         <NoChatSelected />
       ) : (
         <>
           <div className="bg-slate-500 px-4 py-2 mb-2">
             <span className=" label-text ">To:</span>
-            <span className="text-gray-900 font-bold ">Kishan Kumar</span>
+            <span className="text-gray-900 font-bold ">
+              {selectedConversation.fullName}
+            </span>
           </div>
           <Messages />
           <MessageInput />
