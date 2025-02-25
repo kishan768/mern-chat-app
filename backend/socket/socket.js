@@ -23,8 +23,8 @@ io.on("connection", (socket) => {
   console.log("a user connected", socket.id);
 
   const userId = socket.handshake.query.userId;
-  //not getting userId need to troubleshoot
   console.log("userId", userId);
+
   if (userId !== undefined) {
     userSocketMp[userId] = socket.id;
   }

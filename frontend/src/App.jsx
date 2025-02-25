@@ -6,6 +6,7 @@ import Login from "./pages/login/Login";
 import SignUp from "./pages/signup/SignUp";
 import { Toaster } from "react-hot-toast";
 import { useAuthContext } from "./context/AuthContext";
+import Test from "./components/Test";
 
 function App() {
   const { authUser } = useAuthContext();
@@ -24,6 +25,7 @@ function App() {
           path="/signup"
           element={authUser ? <Navigate to="/" /> : <SignUp />}
         />
+        <Route path="/test" element={<Test />} />
       </Routes>
       <Toaster />
     </div>

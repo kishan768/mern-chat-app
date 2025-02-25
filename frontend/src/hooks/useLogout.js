@@ -18,8 +18,10 @@ const useLogout = () => {
       if (data.error) {
         throw new Error(data.error);
       }
-      localStorage.removeItem("chat-user");
+
       setAuthUser(null);
+      localStorage.removeItem("chat-user");
+      window.location.reload();
     } catch (error) {
       toast.error(error.message);
     } finally {

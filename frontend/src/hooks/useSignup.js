@@ -47,7 +47,7 @@ const useSignup = () => {
       //context
 
       setAuthUser(data);
-      console.log(data);
+      window.location.reload();
     } catch (error) {
       toast.error(error.message);
     } finally {

@@ -3,9 +3,9 @@ import toast from "react-hot-toast";
 
 function useGetConversations() {
   const [loading, setLoading] = useState(false);
-  const [conversations, setConversations] = useState([]);
+  const [allUser, setAllUser] = useState([]);
   useEffect(() => {
-    const getConversations = async () => {
+    const getAllUser = async () => {
       setLoading(true);
       try {
         const res = await fetch("/api/users", {
@@ -19,16 +19,16 @@ function useGetConversations() {
           throw new Error(data.error);
         }
         // console.log(data);
-        setConversations(data);
+        setAllUser(data);
       } catch (error) {
         toast.error(error.message);
       } finally {
         setLoading(false);
       }
     };
-    getConversations();
+    getAllUser();
   }, []);
-  return { loading, conversations };
+  return { loading, allUser };
 }
 
 export default useGetConversations;

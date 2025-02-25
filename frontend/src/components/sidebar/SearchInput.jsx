@@ -3,19 +3,21 @@ import { FaSearch } from "react-icons/fa";
 import useConversation from "../../zustand/useConversation";
 import useGetConversations from "../../hooks/useGetConversations";
 import toast from "react-hot-toast";
+import { useFriendContext } from "../../context/FriendContext";
 
 const SearchInput = () => {
   const [search, setSearch] = useState("");
   const { setSelectedConversation } = useConversation();
-  const { conversations } = useGetConversations();
+  const { friends } = useFriendContext();
   const handleSubmit = (e) => {
     e.preventDefault();
+
     if (!search) return;
     if (search.length < 3) {
       return toast.error("Search query must be at least 3 characters long");
     }
 
-    const conversation = conversations.find((conversation) =>
+    const conversation = friends.friends.find((conversation) =>
       conversation.fullName.toLowerCase().includes(search.toLowerCase())
     );
     if (!conversation) {

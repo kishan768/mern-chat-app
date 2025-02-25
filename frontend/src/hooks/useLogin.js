@@ -27,6 +27,7 @@ const useLogin = () => {
 
       //update user state in context
       setAuthUser(data);
+      window.location.reload();
     } catch (error) {
       toast.error(error.message);
     } finally {
