@@ -13,7 +13,6 @@ export const AuthContextProvider = ({ children }) => {
     JSON.parse(localStorage.getItem("chat-user")) || null
   );
   const [rightWindow, setRightWindow] = useState("");
-
   return (
     <AuthContext.Provider
       value={{ authUser, setAuthUser, rightWindow, setRightWindow }}

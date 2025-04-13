@@ -4,9 +4,12 @@ import Messages from "./Messages";
 import useConversation from "../../zustand/useConversation";
 import { useEffect } from "react";
 import { useAuthContext } from "../../context/AuthContext";
+import { IoIosCall } from "react-icons/io";
+import { useRightWindowContext } from "../../context/RightWindowContext";
 
 const MessageContainer = () => {
   const { selectedConversation, setSelectedConversation } = useConversation();
+  const { setStartVideoCall } = useRightWindowContext();
   useEffect(() => {
     // cleanup function (unmount)
     return () => {
@@ -20,11 +23,24 @@ const MessageContainer = () => {
         <NoChatSelected />
       ) : (
         <>
-          <div className="bg-slate-500 px-4 py-2 mb-2">
-            <span className=" label-text ">To:</span>
-            <span className="text-gray-900 font-bold ">
-              {selectedConversation.fullName}
-            </span>
+          <div className="flex justify-between bg-slate-500 px-4 py-3 mb-2">
+            <div>
+              <span className=" label-text ">To : </span>
+              <span className="text-gray-900 font-bold ">
+                {selectedConversation.fullName}
+              </span>
+            </div>
+            <div className="flex cursor-pointer gap-3">
+              <IoIosCall
+                className="text-2xl"
+                onClick={() =>
+                  setStartVideoCall({
+                    call: true,
+                    id: selectedConversation._id,
+                  })
+                }
+              />
+            </div>
           </div>
           <Messages />
           <MessageInput />

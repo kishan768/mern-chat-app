@@ -1,6 +1,7 @@
 import { createContext, useState, useEffect, useContext } from "react";
 import { useAuthContext } from "./AuthContext";
 import io from "socket.io-client";
+
 const SocketContext = createContext();
 
 export const useSocketContext = () => {
@@ -12,19 +13,25 @@ export const SocketContextProvider = ({ children }) => {
   const [onlineUsers, setOnlineUsers] = useState([]);
 
   const { authUser } = useAuthContext();
+  // const { setStartVideoCall } = useRightWindowContext();
+
   useEffect(() => {
     if (authUser) {
-      const socket = io("https://mern-chat-app-t0de.onrender.com", {
+      const socket = io("http://localhost:5000", {
         query: {
           userId: authUser._id,
         },
       });
+
       setSocket(socket);
       //socket.on is used to listen to a specific event . can be used both on server and client side
 
       socket.on("getOnlineUser", (users) => {
         setOnlineUsers(users);
       });
+      // socket.on("me", (id) => {
+      //   console.log("me socket id", id);
+      // });
 
       return () => socket.close();
     } else {

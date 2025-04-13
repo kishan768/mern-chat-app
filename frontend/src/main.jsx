@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router-dom";
 import { AuthContextProvider } from "./context/AuthContext.jsx";
 import { SocketContextProvider } from "./context/SocketContext.jsx";
 import { FriendContextProvider } from "./context/FriendContext.jsx";
+import { RightWindowContextProvider } from "./context/RightWindowContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   // <StrictMode>
@@ -13,7 +14,9 @@ createRoot(document.getElementById("root")).render(
     <AuthContextProvider>
       <SocketContextProvider>
         <FriendContextProvider>
-          <App />
+          <RightWindowContextProvider>
+            <App />
+          </RightWindowContextProvider>
         </FriendContextProvider>
       </SocketContextProvider>
     </AuthContextProvider>
