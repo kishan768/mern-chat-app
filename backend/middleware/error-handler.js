@@ -1,0 +1,13 @@
+import { StatusCodes } from "http-status-codes";
+import { CustomAPIError } from "../errors/custom-error.js";
+
+const errorHandlerMiddleware = (err, req, res, next) => {
+  if (err instanceof CustomAPIError) {
+    return res.status(err.statusCode).json({ msg: err.message });
+  }
+  return res
+    .staus(StatusCodes.INTERNAL_SERVER_ERROR)
+    .json({ msg: `Something went wrong, try again later` });
+};
+
+export default errorHandlerMiddleware;

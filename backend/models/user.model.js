@@ -4,16 +4,16 @@ const userSchema = new mongoose.Schema(
   {
     fullName: {
       type: String,
-      required: true,
+      required: [true, "please provide name"],
     },
     username: {
       type: String,
-      required: true,
+      required: [true, "please provide username"],
       unique: true,
     },
     password: {
       type: String,
-      required: true,
+      required: [true, "please provide password"],
       minlength: 6,
     },
     gender: {
@@ -27,7 +27,7 @@ const userSchema = new mongoose.Schema(
     },
     friends: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }], // Friend list
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const User = mongoose.model("User", userSchema);
