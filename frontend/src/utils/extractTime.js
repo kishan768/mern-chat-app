@@ -1,11 +1,8 @@
-export function extractTime(dateString) {
-  const date = new Date(dateString);
-  const hours = padZero(date.getHours());
-  const minutes = padZero(date.getMinutes());
-  return `${hours}:${minutes}`;
-}
+export function formatTime(dateString) {
+  const date = new Date(dateString).toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
-// Helper function to pad single-digit numbers with a leading zero
-function padZero(number) {
-  return number.toString().padStart(2, "0");
+  return date;
 }

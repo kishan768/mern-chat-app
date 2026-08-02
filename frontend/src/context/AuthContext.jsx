@@ -10,7 +10,7 @@ export const useAuthContext = () => {
 
 export const AuthContextProvider = ({ children }) => {
   const [authUser, setAuthUser] = useState(
-    JSON.parse(localStorage.getItem("chat-user")) || null
+    JSON.parse(localStorage.getItem("chat-user")) || null,
   );
   const [rightWindow, setRightWindow] = useState("");
   return (

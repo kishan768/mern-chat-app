@@ -18,6 +18,7 @@ const useLogin = () => {
         body: JSON.stringify({ username, password }),
       });
       const data = await res.json();
+      console.log(data);
       if (data.error) {
         throw new Error(data.error);
       }
@@ -27,7 +28,7 @@ const useLogin = () => {
 
       //update user state in context
       setAuthUser(data);
-      window.location.reload();
+      // window.location.reload();
     } catch (error) {
       toast.error(error.message);
     } finally {

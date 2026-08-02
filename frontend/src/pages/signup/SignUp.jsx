@@ -1,116 +1,70 @@
-import { Link } from "react-router-dom";
-import GenderCheckbox from "./GenderCheckbox";
-import { useState } from "react";
-import useSignup from "../../hooks/useSignup";
+import { Form, redirect } from "react-router-dom";
+import {
+  FormInput,
+  GenderInput,
+  NavlinkBtn,
+  SubmitBtn,
+} from "../../components";
+import toast from "react-hot-toast";
+import { customFetch } from "../../utils/Utils";
+export const action = async ({ request }) => {
+  const formData = await request.formData();
+  const data = Object.fromEntries(formData);
+  // console.log(data);
+  try {
+    const response = await customFetch.post("/auth/signup", data);
+    toast.success("Signup successfully");
+    return redirect("/login");
+  } catch (error) {
+    const errorMessage =
+      error.response?.data?.msg || "please double check your credential";
+    toast.error(errorMessage);
+    return null;
+  }
+};
 
 const SignUp = () => {
-  const [inputs, setInputs] = useState({
-    fullName: "",
-    username: "",
-    password: "",
-    confirmPassword: "",
-    gender: "",
-  });
-
-  const { loading, signup } = useSignup();
-
-  const handleGenderChange = (gender) => {
-    setInputs({ ...inputs, gender });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    // console.log(inputs);
-    await signup(inputs);
-  };
   return (
-    <div className="flex flex-col items-center justify-center min-w-96 mx-auto">
-      <div className="w-full p-6 rounded-lg shadow-md bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0">
-        <h1 className="text-3xl font-semibold text-center text-gray-300">
-          Sign Up <span className="text-blue-500">ChatApp</span>
-        </h1>
-        <form onSubmit={handleSubmit}>
-          <div>
-            <label className="label p-2">
-              <span className="text-base label-text">Full Name</span>
-            </label>
-            <input
-              type="text"
-              className="w-full input input-bordered h-10"
-              placeholder="kishan kumar"
-              value={inputs.fullName}
-              onChange={(e) =>
-                setInputs({ ...inputs, fullName: e.target.value })
-              }
-            />
-          </div>
-          <div>
-            <label className="label p-2">
-              <span className="text-base label-text">Username</span>
-            </label>
-            <input
-              type="text"
-              className="w-full input input-bordered h-10"
-              placeholder="kishan11"
-              value={inputs.username}
-              onChange={(e) =>
-                setInputs({ ...inputs, username: e.target.value })
-              }
-            />
-          </div>
-          <div>
-            <label className="label">
-              <span className="text-base label-text">Password</span>
-            </label>
-            <input
-              type="password"
-              className="w-full input input-bordered h-10"
-              placeholder="Enter Password"
-              value={inputs.password}
-              onChange={(e) =>
-                setInputs({ ...inputs, password: e.target.value })
-              }
-            />
-          </div>
-          <div>
-            <label className="label">
-              <span className="text-base label-text">Confirm Password</span>
-            </label>
-            <input
-              type="password"
-              className="w-full input input-bordered h-10"
-              placeholder="Confirm Password"
-              value={inputs.confirmPassword}
-              onChange={(e) =>
-                setInputs({ ...inputs, confirmPassword: e.target.value })
-              }
-            />
-          </div>
-          {/* {"Gender checkbox here"} */}
+    <Form method="POST" action="">
+      <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-6 min-w-96">
+        <legend className="fieldset-legend text-lg text-center font-bold capitalize">
+          signup
+        </legend>
+        {/* Full Name  */}
+        <FormInput
+          type="text"
+          name="fullName"
+          label="fullName"
+          autoComplete="fullName"
+        />
+        {/* user Name  */}
+        <FormInput
+          type="text"
+          name="username"
+          label="username"
+          autoComplete="username"
+        />
+        {/* password  */}
+        <FormInput
+          type="password"
+          name="password"
+          label="password"
+          autoComplete="new password"
+        />
+        {/* confirm password  */}
+        <FormInput
+          type="password"
+          name="confirmPassword"
+          label="confirmPassword"
+          autoComplete="confirm password"
+        />
+        {/* Gender checkbox here */}
+        <GenderInput name="gender" label="Gender" />
 
-          <GenderCheckbox
-            onCheckboxChange={handleGenderChange}
-            selectedGender={inputs.gender}
-          />
-
-          <Link
-            to="/login"
-            className="text-sm hover:underline hover:text-blue-600 mt-2 inline-block"
-          >
-            Already have an account?
-          </Link>
-          <div>
-            <button className="btn btn-block btn-sm mt-2" disabled={loading}>
-              {loading ? (
-                <span className="loading loading-spinner"></span>
-              ) : (
-                "Sign Up"
-              )}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <NavlinkBtn to="/login" text="Already have an account?" />
+        <SubmitBtn text="signup" />
+      </fieldset>
+    </Form>
   );
 };
 

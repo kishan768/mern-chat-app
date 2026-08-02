@@ -1,3 +1,4 @@
+import { StatusCodes } from "http-status-codes";
 import { BadRequestError, NotFoundError } from "../errors/index.js";
 import FriendRequest from "../models/user.friendRequest.model.js";
 import User from "../models/user.model.js";
@@ -8,22 +9,24 @@ export const getUsersForSidebar = async (req, res) => {
   const filterUsers = await User.find({ _id: { $ne: logedInUserId } }).select(
     "-password",
   );
-  res.status(200).json(filterUsers);
+  res.status(StatusCodes.OK).json(filterUsers);
 };
 
 export const getAllFriends = async (req, res) => {
   const logedInUserId = req.user._id;
-  const filterUsers = await User.find({ _id: logedInUserId }, "friends")
-    .populate("friends")
-    .select("-password");
-  res.status(200).json(filterUsers);
+  const filterUsers = await User.find({ _id: logedInUserId })
+    .select("-password")
+    .populate("friends", "-password");
+
+  res.status(StatusCodes.OK).json(filterUsers);
 };
 
 export const sendFriendRequest = async (req, res) => {
-  const { senderId, receiverId } = req.body;
+  const { receiver: receiverId } = req.body;
+  const senderId = req.user._id;
 
   if (senderId === receiverId) {
-    return res.status(400).json({ msg: "You can't add yourself as a friend." });
+    throw new BadRequestError("You can't add yourself as a friend.");
   }
   const sender = await User.findById(senderId);
   const receiver = await User.findById(receiverId);
@@ -39,7 +42,7 @@ export const sendFriendRequest = async (req, res) => {
 
   // Add friend request logic (You can create a separate FriendRequest model
   // if the friend is already sent a friend request
-  const exitingRequest = await FriendRequest.findOne({
+  const exitingRequest = await FriendRequest.exists({
     sender: senderId,
     receiver: receiverId,
     status: "pending",
@@ -49,13 +52,19 @@ export const sendFriendRequest = async (req, res) => {
   }
 
   // save friend request
-  const friendRequest = new FriendRequest({
-    receiver: receiverId,
+  const friendRequest = await FriendRequest.create({
     sender: senderId,
+    receiver: receiverId,
   });
-  friendRequest.save();
+  // const friendRequest = new FriendRequest({
+  //   receiver: receiverId,
+  //   sender: senderId,
+  // });
+  // await friendRequest.save();
 
-  res.status(200).json({ msg: "friend request sent" });
+  res
+    .status(StatusCodes.CREATED)
+    .json({ msg: "friend request sent", friendRequest });
 };
 
 export const acceptFriendRequest = async (req, res) => {
@@ -79,10 +88,10 @@ export const acceptFriendRequest = async (req, res) => {
   await receiver.save();
 
   // Update request status
-  friendRequest.status = "accepted";
+  friendRequest.status = "accept";
   await friendRequest.save();
 
-  res.status(200).json({ msg: "Friend request accepted" });
+  res.status(StatusCodes.OK).json({ msg: "Friend request accepted" });
 };
 
 //get pending friend request for a user
@@ -93,15 +102,16 @@ export const getPendingRequest = async (req, res) => {
     receiver: userId,
     status: "pending",
   }).populate("sender", "username");
-  if (requests.length < 1) {
-    throw new BadRequestError("No any friend request");
-  }
+  // if (requests.length < 1) {
+  //   throw new BadRequestError("No any friend request");
+  // }
 
-  res.status(200).json({ requests });
+  res.status(StatusCodes.OK).json({ requests });
 };
 
 export const declineFriendRequest = async (req, res) => {
   const requestId = req.params.id;
+
   const friendRequest = await FriendRequest.findById(requestId);
   if (!friendRequest || friendRequest.status !== "pending") {
     throw new NotFoundError("Friend request not found");
@@ -109,5 +119,5 @@ export const declineFriendRequest = async (req, res) => {
   friendRequest.status = "decline";
   await friendRequest.save();
 
-  res.status(200).json({ msg: "Friend request declined" });
+  res.status(StatusCodes.OK).json({ msg: "Friend request declined" });
 };

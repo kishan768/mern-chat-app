@@ -1,67 +1,49 @@
-import { useState } from "react";
-import useLogin from "../../hooks/useLogin";
-import { Link } from "react-router-dom";
-
+import { Form, redirect } from "react-router-dom";
+import { FormInput, NavlinkBtn, SubmitBtn } from "../../components";
+import { customFetch } from "../../utils/Utils";
+import toast from "react-hot-toast";
+export const action = async ({ request }) => {
+  const formData = await request.formData();
+  const data = Object.fromEntries(formData);
+  try {
+    const response = await customFetch.post("/auth/login", data);
+    toast.success("login successfully");
+    localStorage.setItem("user", JSON.stringify(response.data));
+    return redirect("/");
+  } catch (error) {
+    const errorMessage =
+      error.response?.data?.msg || "please double check your credential";
+    toast.error(errorMessage);
+    return error;
+  }
+};
 const Login = () => {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const { loading, login } = useLogin();
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    await login(username, password);
-  };
   return (
-    <div className="flex flex-col items-center justify-center min-w-96 mx-auto">
-      <div className="w-full p-6 rounded-lg shadow-md bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-0">
-        <h1 className="text-3xl font-semibold text-center text-gray-300">
-          Login
-          <span className="text-blue-500">ChatApp</span>
-        </h1>
-        <form onSubmit={handleSubmit}>
-          <div>
-            <label className="label p-2">
-              <span className="text-base label-text">Username</span>
-            </label>
-            <input
-              type="text"
-              className="w-full input input-bordered h-10"
-              placeholder="Enter Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="label">
-              <span className="text-base label-text">Password</span>
-            </label>
-            <input
-              type="password"
-              className="w-full input input-bordered h-10"
-              placeholder="Enter Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-          <Link
-            to="/signup"
-            className="text-sm hover:underline hover:text-blue-600 mt-2 inline-block"
-          >
-            {"Don't "}have an account?
-          </Link>
+    <Form method="POST" action="">
+      <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-6 min-w-96">
+        <legend className="fieldset-legend text-lg text-center font-bold capitalize">
+          login
+        </legend>
+        {/* username  */}
+        <FormInput
+          type="text"
+          name="username"
+          label="username"
+          autoComplete="username"
+        />
 
-          <div>
-            <button className="btn btn-block btn-sm mt-2" disabled={loading}>
-              {loading ? (
-                <span className="loading loading-spinner"></span>
-              ) : (
-                "Login"
-              )}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        {/* password  */}
+        <FormInput
+          type="password"
+          name="password"
+          label="password"
+          autoComplete="new password"
+        />
+        <NavlinkBtn to="/signup" text="Don't have an account ?" />
+
+        <SubmitBtn text="login" />
+      </fieldset>
+    </Form>
   );
 };
 

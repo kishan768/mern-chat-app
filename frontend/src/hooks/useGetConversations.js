@@ -18,7 +18,7 @@ function useGetConversations() {
         if (data.error) {
           throw new Error(data.error);
         }
-        // console.log(data);
+        console.log(data);
         setAllUser(data);
       } catch (error) {
         toast.error(error.message);

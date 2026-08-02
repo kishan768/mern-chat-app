@@ -1,20 +1,36 @@
-import Conversastions from "./Conversastions";
-import FriendList from "./FriendList";
-import LogoutButton from "./LogoutButton";
-import SearchInput from "./SearchInput";
+import { useState } from "react";
+import SearchBar from "../SearchBar";
+import {
+  FriendList,
+  RequestList,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarTabs,
+  UserList,
+} from "../sidebar";
 
-const Sidebar = () => {
+const Sidebar = ({ selectedUser, setSelectedUser }) => {
+  const [activeTab, setActiveTab] = useState("friends");
+  // const { friends, users, requests } = useLoaderData();
+  // console.log(friends, users, requests);
   return (
-    <div className=" border-r border-slate-500 p-4 flex flex-col ">
-      <SearchInput />
-      <div className="divider px-3"></div>
-      <FriendList />
-      <div className="my-[1px]"></div>
-      {/* all user */}
-      <Conversastions />
-      <LogoutButton />
-    </div>
+    <aside className="w-80 h-screen bg-base-200 border-r border-base-300 flex flex-col">
+      <SidebarHeader />
+      <div className="p-4">
+        <SearchBar />
+      </div>
+      {/* sidebar tab  */}
+      <SidebarTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+      <div className="flex-1 overflow-y-auto p-4">
+        {activeTab === "friends" && (
+          <FriendList setSelectedUser={setSelectedUser} />
+        )}
+        {activeTab === "users" && <UserList />}
+        {activeTab === "requests" && <RequestList />}
+      </div>
+
+      <SidebarFooter />
+    </aside>
   );
 };
-
 export default Sidebar;

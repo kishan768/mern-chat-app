@@ -6,7 +6,7 @@ const errorHandlerMiddleware = (err, req, res, next) => {
     return res.status(err.statusCode).json({ msg: err.message });
   }
   return res
-    .staus(StatusCodes.INTERNAL_SERVER_ERROR)
+    .status(StatusCodes.INTERNAL_SERVER_ERROR)
     .json({ msg: `Something went wrong, try again later` });
 };
 

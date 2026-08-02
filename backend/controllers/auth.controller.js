@@ -6,6 +6,10 @@ import { StatusCodes } from "http-status-codes";
 import { BadRequestError, UnauthenticatedError } from "../errors/index.js";
 export const signup = async (req, res) => {
   const { fullName, username, password, confirmPassword, gender } = req.body;
+  if (!fullName || !username || !password || !confirmPassword || !gender) {
+    throw new BadRequestError("please provide all values");
+  }
+
   if (password !== confirmPassword) {
     throw new BadRequestError("password don't match");
   }
@@ -14,36 +18,30 @@ export const signup = async (req, res) => {
   if (user) {
     throw new BadRequestError("username alredy exists");
   }
-  //hash password here
-
-  // const salt = await bcrypt.getSalt(10);
-
-  const hashPassword = await bcrypt.hash(password, 10);
 
   //https://avatar.iran.liara.run/public/boy?username=Scott
 
-  const boyProfilePic = `https://avatar.iran.liara.run/public/boy?username=${username}`;
-  const girlProfilePic = `https://avatar.iran.liara.run/public/girl?username=${username}`;
+  const boyProfilePic = `https://api.dicebear.com/9.x/avataaars/svg?seed=${username}`;
+  const girlProfilePic = `https://api.dicebear.com/9.x/avataaars/svg?seed=${username}`;
 
   const newUser = new User({
     fullName,
     username,
-    password: hashPassword,
+    password,
     gender,
     profilePic: gender === "male" ? boyProfilePic : girlProfilePic,
   });
-
   if (newUser) {
-    // generate jwt token here
-
-    generateTokenAndSetCookie(newUser._id, res);
-
     await newUser.save();
+    const token = newUser.createJWT();
+    // generateTokenAndSetCookie(newUser._id, res);
+
     res.status(201).json({
       _id: newUser._id,
       fullName: newUser.fullName,
       username: newUser.username,
       profilePic: newUser.profilePic,
+      token,
     });
   } else {
     return res.status(400).json({ error: "Invalid user data " });
@@ -63,14 +61,15 @@ export const login = async (req, res) => {
   if (!user || !isPasswordCorrect) {
     throw new UnauthenticatedError("invalid credential");
   }
-
-  generateTokenAndSetCookie(user._id, res);
+  const token = user.createJWT();
+  // generateTokenAndSetCookie(user._id, res);
 
   res.status(201).json({
     _id: user._id,
     fullName: user.fullName,
     username: user.username,
     profilePic: user.profilePic,
+    token,
   });
 };
 export const logout = async (req, res) => {

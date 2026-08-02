@@ -5,7 +5,7 @@ const conversationSchema = new mongoose.Schema(
     participants: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "user",
+        ref: "User",
       },
     ],
     messages: [
@@ -17,7 +17,7 @@ const conversationSchema = new mongoose.Schema(
     ],
   },
 
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Conversation = mongoose.model("Conversation", conversationSchema);

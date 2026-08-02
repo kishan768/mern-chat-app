@@ -1,32 +1,42 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
-import Home from "./pages/home/Home";
+import Home, { loader as homeLoader } from "./pages/home/Home";
 
-import Login from "./pages/login/Login";
-import SignUp from "./pages/signup/SignUp";
+import Login, { action as loginAction } from "./pages/login/Login";
+import SignUp, { action as signupAction } from "./pages/signup/SignUp";
 import { Toaster } from "react-hot-toast";
-import { useAuthContext } from "./context/AuthContext";
-import Test from "./components/Test";
+// import { useAuthContext } from "./context/AuthContext";
+// import Test from "./components/Test";
+import Error from "./pages/error/Error";
+import NotFound from "./pages/error/NotFound";
 
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Home />,
+    loader: homeLoader,
+  },
+  {
+    path: "/login",
+    element: <Login />,
+    action: loginAction,
+    errorElement: <Error />,
+  },
+  {
+    path: "/signup",
+    element: <SignUp />,
+    action: signupAction,
+    errorElement: <Error />,
+  },
+  {
+    path: "*",
+    element: <NotFound />,
+  },
+]);
 function App() {
-  const { authUser } = useAuthContext();
   return (
     <div className="p-4 h-screen flex items-center justify-center">
-      <Routes>
-        <Route
-          path="/"
-          element={authUser ? <Home /> : <Navigate to="/login" />}
-        />
-        <Route
-          path="/login"
-          element={authUser ? <Navigate to="/" /> : <Login />}
-        />
-        <Route
-          path="/signup"
-          element={authUser ? <Navigate to="/" /> : <SignUp />}
-        />
-        <Route path="/test" element={<Test />} />
-      </Routes>
+      <RouterProvider router={router} />
       <Toaster />
     </div>
   );
