@@ -19,9 +19,9 @@ export const SocketProvider = ({ children }) => {
         userId: user._id,
       },
     });
-    socketInstance.on("connect", () => {
-      console.log(`socket connected ${socketInstance.id}`);
-    });
+    // socketInstance.on("connect", () => {
+    //   console.log(`socket connected ${socketInstance.id}`);
+    // });
     // socketInstance.on("welcome", (message) => console.log(message));
 
     setSocket(socketInstance);

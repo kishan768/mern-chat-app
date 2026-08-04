@@ -25,7 +25,7 @@ const UserList = () => {
         return (
           <UserCard
             userId={user._id}
-            key={user.id}
+            key={user._id}
             username={user.username}
             status={user.status}
           >

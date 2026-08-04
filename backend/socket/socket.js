@@ -3,6 +3,7 @@ import http from "http";
 
 import express from "express";
 import { PeerServer } from "peer";
+import Message from "../models/message.model.js";
 
 const app = express();
 
@@ -83,6 +84,26 @@ io.on("connection", (socket) => {
     const receiverSocketId = getReceiverSocketId(receiverId);
     if (receiverSocketId) {
       io.to(receiverSocketId).emit("typing", { senderId: userId });
+    }
+  });
+
+  // message seen
+  socket.on("markMessagesAsSeen", async ({ senderId }) => {
+    //update database
+    await Message.updateMany(
+      {
+        senderId,
+        receiverId: userId,
+        seen: false,
+      },
+      {
+        seen: true,
+      },
+    );
+    //notify sender
+    const senderSocketId = getReceiverSocketId(senderId);
+    if (senderSocketId) {
+      io.to(senderSocketId).emit("messagesSeen", { readerId: userId });
     }
   });
 

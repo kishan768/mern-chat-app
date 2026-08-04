@@ -14,6 +14,15 @@ const MessageBubble = ({ message }) => {
       <div className="chat-bubble">{message.message}</div>
       <div className="chat-footer opacity-60 text-xs">
         {formatTime(message.createdAt)}
+        {isSender && (
+          <span className="ml-2">
+            {message.seen ? (
+              <span className="text-success">✓✓</span>
+            ) : (
+              <span className="text-success">✓</span>
+            )}
+          </span>
+        )}
       </div>
     </div>
   );

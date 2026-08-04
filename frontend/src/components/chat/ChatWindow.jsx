@@ -25,14 +25,11 @@ const ChatWindow = ({ selectedUser }) => {
     const handleNewMessage = (newMessage) => {
       if (newMessage.senderId === selectedUser?._id) {
         setMessages((prev) => [...prev, newMessage]);
+        socket.emit("markMessagesAsSeen", {
+          senderId: newMessage.senderId,
+        });
       }
     };
-    socket.on("newMessage", handleNewMessage); // create handleNewmessage controller bcz we also need to use in off method.
-    return () => socket.off("newMessage", handleNewMessage);
-  }, [socket, selectedUser]);
-  // render for real time typing
-  useEffect(() => {
-    if (!socket) return;
     const handleTyping = ({ senderId }) => {
       if (senderId !== selectedUser?._id) return;
       setIsTyping(true);
@@ -42,9 +39,36 @@ const ChatWindow = ({ selectedUser }) => {
         setIsTyping(false);
       }, 1000);
     };
+    const handleMessagesSeen = () => {
+      setMessages((prev) =>
+        prev.map((msg) => {
+          // if (msg.senderId === selectedUser?._id) {
+          return {
+            ...msg,
+            seen: true,
+          };
+          // }
+        }),
+      );
+    };
+    socket.on("messagesSeen", handleMessagesSeen);
     socket.on("typing", handleTyping);
-    return () => socket.off("typing", handleTyping);
+    socket.on("newMessage", handleNewMessage); // create handleNewmessage controller bcz we also need to use in off method.
+    return () => {
+      socket.off("newMessage", handleNewMessage);
+      socket.off("typing", handleTyping);
+      socket.off("messagesSeen", handleMessagesSeen);
+    };
   }, [socket, selectedUser]);
+
+  useEffect(() => {
+    if (!socket || !selectedUser) return;
+    socket.emit("markMessagesAsSeen", {
+      senderId: selectedUser._id,
+    });
+  }, [socket, selectedUser]);
+  //render for get notify message seen
+
   const handleSend = async (text) => {
     const { data } = await customFetch.post(
       `/messages/send/${selectedUser._id}`,

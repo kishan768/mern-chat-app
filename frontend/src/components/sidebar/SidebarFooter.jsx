@@ -20,7 +20,7 @@ const SidebarFooter = () => {
         <div>
           <p className="font-semibold">{user?.username || "Guest"}</p>
 
-          <p className="text-xs text-base-content/60">Online</p>
+          <p className="text-xs text-success">Online</p>
         </div>
       </div>
       <button className="btn btn-ghost w-full justify-start">
