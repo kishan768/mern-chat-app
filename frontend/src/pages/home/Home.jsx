@@ -29,12 +29,20 @@ const Home = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   // console.log("selectedUser", selectedUser);
   const [unreadMessages, setUnreadMessages] = useState({});
+  const handleSelectUser = (user) => {
+    setSelectedUser(user);
+    setUnreadMessages((prev) => {
+      const copy = { ...prev };
+      delete copy[user._id];
+      return copy;
+    });
+  };
   return (
     <SocketProvider>
       <div className="flex h-screen">
         <Sidebar
           selecteduser={selectedUser}
-          setSelectedUser={setSelectedUser}
+          handleSelectUser={handleSelectUser}
           unreadMessages={unreadMessages}
         />
         <div className="flex-1 ">

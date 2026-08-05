@@ -35,9 +35,10 @@ const ChatHeader = ({ selectedUser, onBack, isTyping }) => {
         </div>
       </div>
       {/* action  */}
-      <button className="btn btn-ghost btn-circle">
+      {/* pending calling featured  */}
+      {/* <button className="btn btn-ghost btn-circle">
         <FiPhone size={20} />
-      </button>
+      </button> */}
       <button className="btn btn-ghost btn-circle">
         <FiMoreVertical size={20} />
       </button>

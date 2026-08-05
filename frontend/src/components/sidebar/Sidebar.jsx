@@ -9,7 +9,7 @@ import {
   UserList,
 } from "../sidebar";
 
-const Sidebar = ({ selectedUser, setSelectedUser }) => {
+const Sidebar = ({ selectedUser, handleSelectUser, unreadMessages }) => {
   const [activeTab, setActiveTab] = useState("friends");
   // const { friends, users, requests } = useLoaderData();
   // console.log(friends, users, requests);
@@ -23,7 +23,10 @@ const Sidebar = ({ selectedUser, setSelectedUser }) => {
       <SidebarTabs activeTab={activeTab} setActiveTab={setActiveTab} />
       <div className="flex-1 overflow-y-auto p-4">
         {activeTab === "friends" && (
-          <FriendList setSelectedUser={setSelectedUser} />
+          <FriendList
+            handleSelectUser={handleSelectUser}
+            unreadMessages={unreadMessages}
+          />
         )}
         {activeTab === "users" && <UserList />}
         {activeTab === "requests" && <RequestList />}

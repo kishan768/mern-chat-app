@@ -3,7 +3,7 @@ import { MessageList, ChatHeader, EmptyChat, MessageInput } from "../chat";
 import { customFetch } from "../../utils/Utils";
 import { useSocket } from "../../context/SocketContext";
 
-const ChatWindow = ({ selectedUser }) => {
+const ChatWindow = ({ selectedUser, setUnreadMessages }) => {
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
   const { socket } = useSocket();
@@ -28,6 +28,11 @@ const ChatWindow = ({ selectedUser }) => {
         socket.emit("markMessagesAsSeen", {
           senderId: newMessage.senderId,
         });
+      } else {
+        setUnreadMessages((prev) => ({
+          ...prev,
+          [newMessage.senderId]: (prev[newMessage.senderId] || 0) + 1,
+        }));
       }
     };
     const handleTyping = ({ senderId }) => {
