@@ -2,7 +2,8 @@ import { useLoaderData } from "react-router-dom";
 import EmptyState from "../EmptyState";
 import UserCard from "./UserCard";
 import { FaUsers, FaUserPlus } from "react-icons/fa";
-
+import { customFetch } from "../../utils/Utils";
+import toast from "react-hot-toast";
 const UserList = () => {
   const { users } = useLoaderData();
   // console.log(friends);
@@ -15,8 +16,16 @@ const UserList = () => {
       />
     );
   }
-  const handleAddFriend = (username) => {
-    console.log("Add Friend:", username);
+  const handleAddFriend = async (userId) => {
+    // console.log("Add Friend:", userId);
+    try {
+      await customFetch.post("/users/friends/request", {
+        receiver: userId,
+      });
+      toast.success("Sent friend request");
+    } catch (err) {
+      toast.error(err.response?.data?.msg || "something went wrong");
+    }
   };
 
   return (
@@ -36,7 +45,7 @@ const UserList = () => {
             ) : (
               <button
                 className="btn btn-primary btn-sm"
-                onClick={() => handleAddFriend(user.username)}
+                onClick={() => handleAddFriend(user._id)}
               >
                 <FaUserPlus />
                 Add

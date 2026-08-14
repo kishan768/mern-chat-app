@@ -4,6 +4,7 @@ import { Sidebar } from "../../components/sidebar";
 import { customFetch } from "../../utils/Utils";
 import { redirect } from "react-router-dom";
 import { SocketProvider } from "../../context/SocketContext";
+import { NotificationProvider } from "../../context/NotificationContext";
 export const loader = async () => {
   const user = JSON.parse(localStorage.getItem("user"));
   if (!user) return redirect("/login");
@@ -39,20 +40,29 @@ const Home = () => {
   };
   return (
     <SocketProvider>
-      <div className="flex h-screen">
-        <Sidebar
-          selecteduser={selectedUser}
-          handleSelectUser={handleSelectUser}
-          unreadMessages={unreadMessages}
-        />
-        <div className="flex-1 ">
-          {/* <ChatArea /> */}
-          <ChatWindow
-            selectedUser={selectedUser}
-            setUnreadMessages={setUnreadMessages}
-          />
+      <NotificationProvider>
+        <div className="flex h-screen w-full overflow-hidden">
+          <div
+            className={`w-full shrink-0 md:w-80 ${selectedUser ? "hidden md:block" : "block"}`}
+          >
+            <Sidebar
+              selecteduser={selectedUser}
+              handleSelectUser={handleSelectUser}
+              unreadMessages={unreadMessages}
+            />
+          </div>
+          <div
+            className={`flex-1 min-w-0 ${selectedUser ? "block" : "hidden md:block"}`}
+          >
+            {/* <ChatArea /> */}
+            <ChatWindow
+              selectedUser={selectedUser}
+              setUnreadMessages={setUnreadMessages}
+              setSelectedUser={setSelectedUser}
+            />
+          </div>
         </div>
-      </div>
+      </NotificationProvider>
     </SocketProvider>
   );
 };

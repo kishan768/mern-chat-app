@@ -11,12 +11,12 @@ const MessageInput = ({ onSend, selectedUser }) => {
     setMessage("");
   };
   return (
-    <form className="border-t border-base-300 p-4" onSubmit={handleSubmit}>
-      <div className="flex items-center gap-2">
+    <form className="border-t border-base-300 p-4 " onSubmit={handleSubmit}>
+      <div className="flex flex-1 w-full p-2 sm:p-3 input-bordered min-w-0 items-center gap-2">
         <input
           type="text"
           placeholder="Type a message..."
-          className="input input-bordered flex-1"
+          className="input min-w-0 input-bordered flex-1"
           value={message}
           onChange={(e) => {
             setMessage(e.target.value);
@@ -25,7 +25,7 @@ const MessageInput = ({ onSend, selectedUser }) => {
             });
           }}
         />
-        <button className="btn btn-primary btn-circle" type="submit">
+        <button className="btn btn-primary shrink-0 btn-circle" type="submit">
           <IoSend size={18} />
         </button>
       </div>

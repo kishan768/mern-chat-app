@@ -5,13 +5,16 @@ const MessageBubble = ({ message }) => {
   const getCurrentUser = JSON.parse(localStorage.getItem("user"));
   const isSender = message.senderId === getCurrentUser._id;
   return (
-    <div className={`chat ${isSender ? "chat-end" : "chat-start"}`}>
+    <div className={`chat min-w-0 ${isSender ? "chat-end" : "chat-start"}`}>
       {/* {!isSender && (
         <div className="chat-image">
           <Avatar alt={message.username} size="xs" />
-        </div>
+        </div> 
       )} */}
-      <div className="chat-bubble">{message.message}</div>
+
+      <div className="chat-bubble min-w-0 max-w-full wrap-break-word">
+        {message.message}
+      </div>
       <div className="chat-footer opacity-60 text-xs">
         {formatTime(message.createdAt)}
         {isSender && (

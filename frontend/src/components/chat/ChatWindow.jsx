@@ -3,7 +3,7 @@ import { MessageList, ChatHeader, EmptyChat, MessageInput } from "../chat";
 import { customFetch } from "../../utils/Utils";
 import { useSocket } from "../../context/SocketContext";
 
-const ChatWindow = ({ selectedUser, setUnreadMessages }) => {
+const ChatWindow = ({ selectedUser, setUnreadMessages, setSelectedUser }) => {
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
   const { socket } = useSocket();
@@ -84,16 +84,24 @@ const ChatWindow = ({ selectedUser, setUnreadMessages }) => {
   };
   if (!selectedUser) {
     return (
-      <div className="flex-1 bg-base-200">
+      <div className="flex h-full  flex-1 items-center justify-center bg-base-200">
         <EmptyChat />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-1 flex-col h-screen bg-base-100">
-      <ChatHeader selectedUser={selectedUser} isTyping={isTyping} />
-      <MessageList messages={messages} />
+    <div className="flex h-full  flex-1 flex-col min-w-0  bg-base-100">
+      <div className="shrink-0 flex items-center border-b">
+        <ChatHeader
+          selectedUser={selectedUser}
+          isTyping={isTyping}
+          setSelectedUser={setSelectedUser}
+        />
+      </div>
+      <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">
+        <MessageList messages={messages} />
+      </div>
       <MessageInput onSend={handleSend} selectedUser={selectedUser} />
     </div>
   );

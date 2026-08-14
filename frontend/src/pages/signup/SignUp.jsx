@@ -25,46 +25,50 @@ export const action = async ({ request }) => {
 
 const SignUp = () => {
   return (
-    <Form method="POST" action="">
-      <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-6 min-w-96">
-        <legend className="fieldset-legend text-lg text-center font-bold capitalize">
-          signup
-        </legend>
-        {/* Full Name  */}
-        <FormInput
-          type="text"
-          name="fullName"
-          label="fullName"
-          autoComplete="fullName"
-        />
-        {/* user Name  */}
-        <FormInput
-          type="text"
-          name="username"
-          label="username"
-          autoComplete="username"
-        />
-        {/* password  */}
-        <FormInput
-          type="password"
-          name="password"
-          label="password"
-          autoComplete="new password"
-        />
-        {/* confirm password  */}
-        <FormInput
-          type="password"
-          name="confirmPassword"
-          label="confirmPassword"
-          autoComplete="confirm password"
-        />
-        {/* Gender checkbox here */}
-        <GenderInput name="gender" label="Gender" />
+    <main className="min-h-screen w-screen bg-base-200 p-0">
+      <div className="flex min-h-screen w-full items-center justify-center px-4 py-8">
+        <Form method="POST" action="" className="w-full max-w-md">
+          <fieldset className="fieldset rounded-2xl bg-base-100 p-5 shadow-xl sm:p-8">
+            <legend className="mb-5 text-center text-2xl font-bold sm:text-3xl">
+              signup
+            </legend>
+            {/* Full Name  */}
+            <FormInput
+              type="text"
+              name="fullName"
+              label="fullName"
+              autoComplete="fullName"
+            />
+            {/* user Name  */}
+            <FormInput
+              type="text"
+              name="username"
+              label="username"
+              autoComplete="username"
+            />
+            {/* password  */}
+            <FormInput
+              type="password"
+              name="password"
+              label="password"
+              autoComplete="new password"
+            />
+            {/* confirm password  */}
+            <FormInput
+              type="password"
+              name="confirmPassword"
+              label="confirmPassword"
+              autoComplete="confirm password"
+            />
+            {/* Gender checkbox here */}
+            <GenderInput name="gender" label="Gender" />
 
-        <NavlinkBtn to="/login" text="Already have an account?" />
-        <SubmitBtn text="signup" />
-      </fieldset>
-    </Form>
+            <NavlinkBtn to="/login" text="Already have an account?" />
+            <SubmitBtn text="signup" />
+          </fieldset>
+        </Form>
+      </div>
+    </main>
   );
 };
 

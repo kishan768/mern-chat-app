@@ -10,7 +10,7 @@ export const useSocket = () => {
 export const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
   const [onlineUsers, setOnlineUsers] = useState([]);
-
+  // console.log(notifications);
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
     if (!user) return;

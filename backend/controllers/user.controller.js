@@ -2,13 +2,16 @@ import { StatusCodes } from "http-status-codes";
 import { BadRequestError, NotFoundError } from "../errors/index.js";
 import FriendRequest from "../models/user.friendRequest.model.js";
 import User from "../models/user.model.js";
+import { getReceiverSocketId, io } from "../socket/socket.js";
 
 export const getUsersForSidebar = async (req, res) => {
   const logedInUserId = req.user._id;
 
-  const filterUsers = await User.find({ _id: { $ne: logedInUserId } }).select(
-    "-password",
-  );
+  const loggedInUser = await User.findById(logedInUserId).select("friends");
+  // nin means not in means not include logedin user and all friend ,...logggedInuser.friend extract all friend
+  const filterUsers = await User.find({
+    _id: { $nin: [logedInUserId, ...loggedInUser.friends] },
+  }).select("-password");
   res.status(StatusCodes.OK).json(filterUsers);
 };
 
@@ -62,6 +65,16 @@ export const sendFriendRequest = async (req, res) => {
   // });
   // await friendRequest.save();
 
+  //socket nottification
+  const senderSocketId = getReceiverSocketId(receiverId);
+
+  if (senderSocketId) {
+    io.to(senderSocketId).emit("sendFriendRequest", {
+      userId: senderId,
+      fullName: sender.fullName,
+    });
+  }
+
   res
     .status(StatusCodes.CREATED)
     .json({ msg: "friend request sent", friendRequest });
@@ -91,6 +104,16 @@ export const acceptFriendRequest = async (req, res) => {
   friendRequest.status = "accept";
   await friendRequest.save();
 
+  //socket nottification
+  const senderSocketId = getReceiverSocketId(sender._id.toString());
+
+  if (senderSocketId) {
+    io.to(senderSocketId).emit("friendRequestAccepted", {
+      userId: receiver._id,
+      fullName: receiver.fullName,
+    });
+  }
+
   res.status(StatusCodes.OK).json({ msg: "Friend request accepted" });
 };
 
@@ -113,11 +136,23 @@ export const declineFriendRequest = async (req, res) => {
   const requestId = req.params.id;
 
   const friendRequest = await FriendRequest.findById(requestId);
+
+  const sender = await User.findById(friendRequest.sender);
+  const receiver = await User.findById(friendRequest.receiver);
   if (!friendRequest || friendRequest.status !== "pending") {
     throw new NotFoundError("Friend request not found");
   }
   friendRequest.status = "decline";
   await friendRequest.save();
+  //socket nottification
+  const senderSocketId = getReceiverSocketId(sender._id.toString());
+
+  if (senderSocketId) {
+    io.to(senderSocketId).emit("friendRequestRejected", {
+      userId: receiver._id,
+      fullName: receiver.fullName,
+    });
+  }
 
   res.status(StatusCodes.OK).json({ msg: "Friend request declined" });
 };

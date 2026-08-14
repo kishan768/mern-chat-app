@@ -2,13 +2,16 @@ import { FiPhone, FiMoreVertical } from "react-icons/fi";
 import { IoArrowBack } from "react-icons/io5";
 import Avatar from "../Avatar";
 import { useSocket } from "../../context/SocketContext";
-const ChatHeader = ({ selectedUser, onBack, isTyping }) => {
+const ChatHeader = ({ selectedUser, isTyping, setSelectedUser }) => {
   const { onlineUsers } = useSocket();
   const isOnline = onlineUsers.includes(String(selectedUser._id));
   return (
     <div className="navbar bg-base-200 border-b border-base-300 px-4">
       {/* mobile back button  */}
-      <button onClick={onBack} className="btn btn-ghost btn-circle lg:hidden">
+      <button
+        onClick={() => setSelectedUser(null)}
+        className="btn btn-ghost btn-sm btn-circle lg:hidden"
+      >
         <IoArrowBack size={22} />
       </button>
       {/* user info  */}
