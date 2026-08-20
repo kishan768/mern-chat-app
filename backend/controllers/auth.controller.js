@@ -1,9 +1,9 @@
 import bcrypt from "bcryptjs";
 import User from "../models/user.model.js";
-import generateTokenAndSetCookie from "../utils/generateToken.js";
 import { createCustomError, CustomAPIError } from "../errors/custom-error.js";
 import { StatusCodes } from "http-status-codes";
 import { BadRequestError, UnauthenticatedError } from "../errors/index.js";
+import { attatchCookiesToResponse } from "../utils/jwt.js";
 export const signup = async (req, res) => {
   const { fullName, username, password, confirmPassword, gender } = req.body;
   if (!fullName || !username || !password || !confirmPassword || !gender) {
@@ -34,9 +34,9 @@ export const signup = async (req, res) => {
   if (newUser) {
     await newUser.save();
     const token = newUser.createJWT();
-    // generateTokenAndSetCookie(newUser._id, res);
+    attatchCookiesToResponse({ res, token });
 
-    res.status(201).json({
+    res.status(StatusCodes.CREATED).json({
       _id: newUser._id,
       fullName: newUser.fullName,
       username: newUser.username,
@@ -44,7 +44,7 @@ export const signup = async (req, res) => {
       token,
     });
   } else {
-    return res.status(400).json({ error: "Invalid user data " });
+    throw new BadRequestError("Invalid user data ");
   }
 };
 export const login = async (req, res) => {
@@ -62,9 +62,9 @@ export const login = async (req, res) => {
     throw new UnauthenticatedError("invalid credential");
   }
   const token = user.createJWT();
-  // generateTokenAndSetCookie(user._id, res);
+  attatchCookiesToResponse({ res, token });
 
-  res.status(201).json({
+  res.status(StatusCodes.OK).json({
     _id: user._id,
     fullName: user.fullName,
     username: user.username,
@@ -73,6 +73,9 @@ export const login = async (req, res) => {
   });
 };
 export const logout = async (req, res) => {
-  res.cookie("jwt", "", { maxAge: 0 });
-  res.status(200).json({ message: "logout successfully" });
+  res.cookie("token", "logout", {
+    httpOnly: true,
+    expires: new Date(Date.now()),
+  });
+  res.status(StatusCodes.OK).json({ message: "logout successfully" });
 };

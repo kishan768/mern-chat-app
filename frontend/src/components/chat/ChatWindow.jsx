@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MessageList, ChatHeader, EmptyChat, MessageInput } from "../chat";
 import { customFetch } from "../../utils/Utils";
 import { useSocket } from "../../context/SocketContext";
+import { playMessageSound } from "../../utils/sound";
 
 const ChatWindow = ({ selectedUser, setUnreadMessages, setSelectedUser }) => {
   const [messages, setMessages] = useState([]);
@@ -13,22 +14,26 @@ const ChatWindow = ({ selectedUser, setUnreadMessages, setSelectedUser }) => {
 
     const getMessage = async () => {
       const { data } = await customFetch.get(`/messages/${selectedUser._id}`);
-      // console.log(data);
       setMessages(data);
     };
     getMessage();
   }, [selectedUser]);
-  // render for realtime messaging
-  useEffect(() => {
-    if (!socket && !selectedUser) return;
 
+  // render for realtime messaging
+
+  useEffect(() => {
+    if (!socket) return;
     const handleNewMessage = (newMessage) => {
       if (newMessage.senderId === selectedUser?._id) {
         setMessages((prev) => [...prev, newMessage]);
+
         socket.emit("markMessagesAsSeen", {
           senderId: newMessage.senderId,
         });
       } else {
+        //sound
+        console.log(newMessage);
+        playMessageSound();
         setUnreadMessages((prev) => ({
           ...prev,
           [newMessage.senderId]: (prev[newMessage.senderId] || 0) + 1,

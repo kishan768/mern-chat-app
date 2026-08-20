@@ -7,12 +7,21 @@ import {
 } from "../../components";
 import toast from "react-hot-toast";
 import { customFetch } from "../../utils/Utils";
+export const loader = async () => {
+  try {
+    const resp = await customFetch.get("/users/me");
+    if (resp?.data?.user) return redirect("/");
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
 export const action = async ({ request }) => {
   const formData = await request.formData();
   const data = Object.fromEntries(formData);
   // console.log(data);
   try {
-    const response = await customFetch.post("/auth/signup", data);
+    await customFetch.post("/auth/signup", data);
     toast.success("Signup successfully");
     return redirect("/login");
   } catch (error) {

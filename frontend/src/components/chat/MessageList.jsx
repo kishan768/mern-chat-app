@@ -3,7 +3,6 @@ import MessageBubble from "./MessageBubble";
 
 const MessageList = ({ messages }) => {
   const containerRef = useRef(null);
-  // console.log(containerRef.current.scrollHeight);
   useEffect(() => {
     containerRef.current?.scrollIntoView({
       behavior: "smooth",

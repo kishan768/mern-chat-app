@@ -10,7 +10,7 @@ import {
 } from "../sidebar";
 import { useLoaderData } from "react-router-dom";
 
-const Sidebar = ({ selectedUser, handleSelectUser, unreadMessages }) => {
+const Sidebar = ({ handleSelectUser, unreadMessages }) => {
   const [activeTab, setActiveTab] = useState("friends");
   const { requests } = useLoaderData();
   // console.log(friends, users, requests);

@@ -4,6 +4,7 @@ import { useSocket } from "../../context/SocketContext";
 const MessageInput = ({ onSend, selectedUser }) => {
   const [message, setMessage] = useState("");
   const { socket } = useSocket();
+  // console.log(socket);
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!message.trim()) return;

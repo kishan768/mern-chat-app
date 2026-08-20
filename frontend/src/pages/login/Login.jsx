@@ -2,13 +2,23 @@ import { Form, redirect } from "react-router-dom";
 import { FormInput, NavlinkBtn, SubmitBtn } from "../../components";
 import { customFetch } from "../../utils/Utils";
 import toast from "react-hot-toast";
+export const loader = async () => {
+  try {
+    const resp = await customFetch.get("/users/me");
+    if (resp?.data?.user) {
+      return redirect("/");
+    }
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
 export const action = async ({ request }) => {
   const formData = await request.formData();
   const data = Object.fromEntries(formData);
   try {
-    const response = await customFetch.post("/auth/login", data);
+    await customFetch.post("/auth/login", data);
     toast.success("login successfully");
-    localStorage.setItem("user", JSON.stringify(response.data));
     return redirect("/");
   } catch (error) {
     const errorMessage =

@@ -4,6 +4,7 @@ import {
   acceptFriendRequest,
   declineFriendRequest,
   getAllFriends,
+  getCurrectUser,
   getPendingRequest,
   getUsersForSidebar,
   sendFriendRequest,
@@ -11,6 +12,7 @@ import {
 const router = express.Router();
 
 router.get("/", protectRoute, getUsersForSidebar);
+router.get("/me", protectRoute, getCurrectUser);
 router.get("/friends", protectRoute, getAllFriends);
 router.post("/friends/request", protectRoute, sendFriendRequest);
 router.post("/friends/accept/:id", protectRoute, acceptFriendRequest);

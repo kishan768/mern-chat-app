@@ -1,9 +1,12 @@
+import { useAuth } from "../../context/AuthContext";
 import { formatTime } from "../../utils/extractTime";
 
 const MessageBubble = ({ message }) => {
   // console.log(getCurrentUser);
-  const getCurrentUser = JSON.parse(localStorage.getItem("user"));
-  const isSender = message.senderId === getCurrentUser._id;
+  const { authUser: getCurrentUser } = useAuth();
+  // const getCurrentUser = JSON.parse(localStorage.getItem("user"));
+  const isSender = message.senderId === getCurrentUser?._id;
+
   return (
     <div className={`chat min-w-0 ${isSender ? "chat-end" : "chat-start"}`}>
       {/* {!isSender && (

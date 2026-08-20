@@ -3,8 +3,9 @@ import Avatar from "../Avatar";
 import { useNotification } from "../../context/NotificationContext";
 import NotificationList from "./NotificationList";
 import { useRef } from "react";
+import { useAuth } from "../../context/AuthContext";
 const SidebarHeader = () => {
-  const user = JSON.parse(localStorage.getItem("user"));
+  const { authUser } = useAuth();
   const { notifications } = useNotification();
   const notificationRef = useRef(null);
   const openNotifications = () => {
@@ -29,8 +30,8 @@ const SidebarHeader = () => {
         </button>
         <NotificationList modalRef={notificationRef} />
         <Avatar
-          src={user?.profilePic || "https://ui-avatars.com/api/?name=User"}
-          alt={user.username}
+          src={authUser?.profilePic || "https://ui-avatars.com/api/?name=User"}
+          alt={authUser?.username}
           size="md"
         />
       </div>

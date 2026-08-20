@@ -9,7 +9,7 @@ const UserCard = ({
   unreacdCount,
 }) => {
   const { onlineUsers } = useSocket();
-  const isOnline = onlineUsers.includes(String(userId));
+  const isOnline = onlineUsers?.includes(String(userId));
   return (
     <div
       onClick={onCardClick}

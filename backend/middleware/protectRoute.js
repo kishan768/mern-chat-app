@@ -3,12 +3,7 @@ import User from "../models/user.model.js";
 import { NotFoundError, UnauthenticatedError } from "../errors/index.js";
 
 const protectRoute = async (req, res, next) => {
-  const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith("Bearer")) {
-    throw new UnauthenticatedError("Authentication invalid");
-  }
-  // const token = req.cookies.jwt;
-  const token = authHeader.split(" ")[1];
+  const token = req.signedCookies.token;
   if (!token) {
     throw new UnauthenticatedError("Not authorized, no token");
   }
@@ -17,7 +12,6 @@ const protectRoute = async (req, res, next) => {
     throw new UnauthenticatedError("Not authorized, Invalid token");
   }
   const user = await User.findById(decoded.userId).select("-password");
-  // console.log(user);
   if (!user) {
     throw new NotFoundError("User not found");
   }

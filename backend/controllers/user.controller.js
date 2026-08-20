@@ -14,7 +14,9 @@ export const getUsersForSidebar = async (req, res) => {
   }).select("-password");
   res.status(StatusCodes.OK).json(filterUsers);
 };
-
+export const getCurrectUser = async (req, res) => {
+  res.status(StatusCodes.OK).json({ user: req.user });
+};
 export const getAllFriends = async (req, res) => {
   const logedInUserId = req.user._id;
   const filterUsers = await User.find({ _id: logedInUserId })

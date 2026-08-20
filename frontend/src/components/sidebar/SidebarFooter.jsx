@@ -1,12 +1,15 @@
 import { FiLogOut, FiSettings } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const SidebarFooter = () => {
   const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem("user"));
+  const { authUser, logoutUser } = useAuth();
+  // const user = JSON.parse(localStorage.getItem("user"));
   const handleLogout = () => {
-    localStorage.removeItem("user");
+    // localStorage.removeItem("user");
     // window.location.href = "/login";
+    logoutUser();
     navigate("/login");
   };
   return (
@@ -14,11 +17,11 @@ const SidebarFooter = () => {
       <div className="flex items-center gap-3 mb-4">
         <div className="avatar placeholder">
           <div className="bg-primary text-primary-content rounded-full w-10">
-            <span>{user?.username?.charAt(0).toUpperCase() || "U"}</span>
+            <span>{authUser?.username?.charAt(0).toUpperCase() || "U"}</span>
           </div>
         </div>
         <div>
-          <p className="font-semibold">{user?.username || "Guest"}</p>
+          <p className="font-semibold">{authUser?.username || "Guest"}</p>
 
           <p className="text-xs text-success">Online</p>
         </div>

@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect, useContext } from "react";
 import { io } from "socket.io-client";
+import { useAuth } from "./AuthContext";
 
 const SocketContext = createContext();
 
@@ -10,19 +11,18 @@ export const useSocket = () => {
 export const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
   const [onlineUsers, setOnlineUsers] = useState([]);
-  // console.log(notifications);
+  const { authUser, loading } = useAuth();
+  // console.log(socket);
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("user"));
-    if (!user) return;
+    if (loading) return;
+    if (!authUser) {
+      return;
+    }
     const socketInstance = io("http://localhost:5000", {
       query: {
-        userId: user._id,
+        userId: authUser._id,
       },
     });
-    // socketInstance.on("connect", () => {
-    //   console.log(`socket connected ${socketInstance.id}`);
-    // });
-    // socketInstance.on("welcome", (message) => console.log(message));
 
     setSocket(socketInstance);
     //socket.on is used to listen to a specific event . can be used both on server and client side
@@ -33,7 +33,7 @@ export const SocketProvider = ({ children }) => {
     });
 
     return () => socketInstance.disconnect();
-  }, []);
+  }, [authUser, loading]);
   return (
     <SocketContext.Provider value={{ socket, onlineUsers }}>
       {children}

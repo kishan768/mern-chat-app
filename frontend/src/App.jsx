@@ -2,8 +2,14 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
 import Home, { loader as homeLoader } from "./pages/home/Home";
 
-import Login, { action as loginAction } from "./pages/login/Login";
-import SignUp, { action as signupAction } from "./pages/signup/SignUp";
+import Login, {
+  loader as loginLoader,
+  action as loginAction,
+} from "./pages/login/Login";
+import SignUp, {
+  loader as signupLoader,
+  action as signupAction,
+} from "./pages/signup/SignUp";
 import { Toaster } from "react-hot-toast";
 // import { useAuthContext } from "./context/AuthContext";
 // import Test from "./components/Test";
@@ -20,12 +26,14 @@ const router = createBrowserRouter([
     path: "/login",
     element: <Login />,
     action: loginAction,
+    loader: loginLoader,
     errorElement: <Error />,
   },
   {
     path: "/signup",
     element: <SignUp />,
     action: signupAction,
+    loader: signupLoader,
     errorElement: <Error />,
   },
   {

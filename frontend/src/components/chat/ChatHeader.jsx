@@ -1,4 +1,4 @@
-import { FiPhone, FiMoreVertical } from "react-icons/fi";
+import { FiMoreVertical } from "react-icons/fi";
 import { IoArrowBack } from "react-icons/io5";
 import Avatar from "../Avatar";
 import { useSocket } from "../../context/SocketContext";

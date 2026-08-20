@@ -5,11 +5,11 @@ import { customFetch } from "../../utils/Utils";
 import { redirect } from "react-router-dom";
 import { SocketProvider } from "../../context/SocketContext";
 import { NotificationProvider } from "../../context/NotificationContext";
+import { AuthProvider } from "../../context/AuthContext";
 export const loader = async () => {
-  const user = JSON.parse(localStorage.getItem("user"));
-  if (!user) return redirect("/login");
   try {
     const [friendsRes, usersRes, requestRes] = await Promise.all([
+      // customFetch.get
       customFetch.get("/users/friends"),
       customFetch.get("/users"),
       customFetch.get("/users/friends/request"),
@@ -22,6 +22,9 @@ export const loader = async () => {
     };
   } catch (error) {
     console.log(error);
+    if (error.response?.status === 401) {
+      return redirect("/login");
+    }
   }
 
   return null;
@@ -39,31 +42,33 @@ const Home = () => {
     });
   };
   return (
-    <SocketProvider>
-      <NotificationProvider>
-        <div className="flex h-screen w-full overflow-hidden">
-          <div
-            className={`w-full shrink-0 md:w-80 ${selectedUser ? "hidden md:block" : "block"}`}
-          >
-            <Sidebar
-              selecteduser={selectedUser}
-              handleSelectUser={handleSelectUser}
-              unreadMessages={unreadMessages}
-            />
+    <AuthProvider>
+      <SocketProvider>
+        <NotificationProvider>
+          <div className="flex h-screen w-full overflow-hidden">
+            <div
+              className={`w-full shrink-0 md:w-80 ${selectedUser ? "hidden md:block" : "block"}`}
+            >
+              <Sidebar
+                selecteduser={selectedUser}
+                handleSelectUser={handleSelectUser}
+                unreadMessages={unreadMessages}
+              />
+            </div>
+            <div
+              className={`flex-1 min-w-0 ${selectedUser ? "block" : "hidden md:block"}`}
+            >
+              {/* <ChatArea /> */}
+              <ChatWindow
+                selectedUser={selectedUser}
+                setUnreadMessages={setUnreadMessages}
+                setSelectedUser={setSelectedUser}
+              />
+            </div>
           </div>
-          <div
-            className={`flex-1 min-w-0 ${selectedUser ? "block" : "hidden md:block"}`}
-          >
-            {/* <ChatArea /> */}
-            <ChatWindow
-              selectedUser={selectedUser}
-              setUnreadMessages={setUnreadMessages}
-              setSelectedUser={setSelectedUser}
-            />
-          </div>
-        </div>
-      </NotificationProvider>
-    </SocketProvider>
+        </NotificationProvider>
+      </SocketProvider>
+    </AuthProvider>
   );
 };
 

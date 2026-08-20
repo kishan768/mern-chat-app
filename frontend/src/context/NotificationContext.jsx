@@ -1,5 +1,6 @@
-import { createContext, useState, useContext, useEffect } from "react";
+import { createContext, useState, useContext, useEffect, useRef } from "react";
 import { useSocket } from "./SocketContext";
+import { playMessageSound } from "../utils/sound";
 // import crypto from "crypto";
 const NotificationContext = createContext();
 
@@ -10,6 +11,7 @@ export const useNotification = () => {
 export const NotificationProvider = ({ children }) => {
   const { socket } = useSocket();
   const [notifications, setNotifications] = useState([]);
+
   //   console.log(showNotifications);
   useEffect(() => {
     if (!socket) return;
@@ -22,6 +24,8 @@ export const NotificationProvider = ({ children }) => {
         },
         ...prev,
       ]);
+      // sound
+      playMessageSound();
     };
     const handleReject = (data) => {
       //   console.log(data);
@@ -33,6 +37,8 @@ export const NotificationProvider = ({ children }) => {
         },
         ...prev,
       ]);
+      // sound
+      playMessageSound();
     };
     const handleSendRequest = (data) => {
       //   console.log(data);
@@ -44,6 +50,8 @@ export const NotificationProvider = ({ children }) => {
         },
         ...prev,
       ]);
+      // sound
+      playMessageSound();
     };
 
     socket.on("friendRequestAccepted", handleAccept);
