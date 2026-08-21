@@ -12,7 +12,7 @@ export default defineConfig({
       "/api": {
         target: "https://chat-app-backend-weq0.onrender.com",
         changeOrigin: true,
-        secure: false,
+        secure: true,
       },
     },
   },

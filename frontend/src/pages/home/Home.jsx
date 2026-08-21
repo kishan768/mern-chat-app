@@ -16,9 +16,9 @@ export const loader = async () => {
     ]);
     // console.log(requestRes);
     return {
-      friends: friendsRes.data[0].friends || [],
-      users: usersRes.data,
-      requests: requestRes.data.requests || [],
+      friends: friendsRes.data[0]?.friends || [],
+      users: usersRes.data || [],
+      requests: requestRes.data?.requests || [],
     };
   } catch (error) {
     console.log(error);
@@ -26,8 +26,6 @@ export const loader = async () => {
       return redirect("/login");
     }
   }
-
-  return null;
 };
 const Home = () => {
   const [selectedUser, setSelectedUser] = useState(null);

@@ -1,6 +1,6 @@
 import axios from "axios";
 const productionUrl = "/api";
-
+// console.log(productionUrl);
 export const customFetch = axios.create({
   baseURL: productionUrl,
   withCredentials: true,
