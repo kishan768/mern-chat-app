@@ -39,7 +39,7 @@ const Sidebar = ({ handleSelectUser, unreadMessages }) => {
           />
         )}
         {activeTab === "users" && <UserList />}
-        {activeTab === "requests" && <RequestList />}
+        {activeTab === "requests" && <RequestList requests={requests} />}
       </div>
 
       <SidebarFooter />
