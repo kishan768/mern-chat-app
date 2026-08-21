@@ -18,7 +18,7 @@ export const SocketProvider = ({ children }) => {
     if (!authUser) {
       return;
     }
-    const socketInstance = io("http://localhost:5000", {
+    const socketInstance = io("https://chat-app-backend-weq0.onrender.com", {
       query: {
         userId: authUser._id,
       },

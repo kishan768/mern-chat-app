@@ -10,7 +10,7 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: ["https://chat-app-mern-1.vercel.app/"],
+    origin: ["https://chat-app-mern-1.vercel.app"],
     methods: ["GET", "POST"],
   },
 });
