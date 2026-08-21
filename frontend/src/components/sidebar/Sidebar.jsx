@@ -13,9 +13,7 @@ import { useLoaderData } from "react-router-dom";
 const Sidebar = ({ handleSelectUser, unreadMessages }) => {
   const [activeTab, setActiveTab] = useState("friends");
   const { requests, friends, users } = useLoaderData();
-  console.log("request", requests);
-  console.log("friends", friends);
-  console.log("users", users);
+
   return (
     <aside className="flex flex-col w-full md:w-80 h-full bg-base-200 border-r border-base-300 ">
       {/* sidebar header  */}

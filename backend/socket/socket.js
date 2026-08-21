@@ -11,7 +11,7 @@ const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
     origin: ["https://chat-app-mern-1.vercel.app"],
-    methods: ["GET", "POST"],
+    methods: ["GET", "POST", "PATCH", "DELETE"],
     credentials: true,
   },
 });
@@ -111,7 +111,9 @@ io.on("connection", (socket) => {
   //socket.on is used to listen to a specific event . can be used both on server and client side
   socket.on("disconnect", () => {
     // console.log("user disconnected", socket.id);
-    delete userSocketMp[userId];
+    if (userSocketMp[userId] === socket.id) {
+      delete userSocketMp[userId];
+    }
     // delete peers[userId];
     io.emit("onlineUsers", Object.keys(userSocketMp));
   });
