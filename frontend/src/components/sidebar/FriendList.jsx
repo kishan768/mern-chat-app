@@ -18,11 +18,13 @@ const FriendList = ({ handleSelectUser, unreadMessages }) => {
   return (
     <div className="space-y-2">
       {friends.map((friend) => {
+        // console.log(friend);
         return (
           <UserCard
+            profilePic={friend.profilePic}
             userId={friend._id}
             key={friend._id}
-            username={friend.username}
+            fullName={friend.fullName}
             status={friend.status} // need to implement
             onCardClick={() => handleSelectUser(friend)}
             lastMessage={friend.lastMessage}

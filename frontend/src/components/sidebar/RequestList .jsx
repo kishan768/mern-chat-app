@@ -19,7 +19,6 @@ const RequestList = () => {
     );
   }
   const handleAccept = async (requestId) => {
-    // console.log(requestId);
     try {
       await customFetch.post(`/users/friends/accept/${requestId}`);
       toast.success("Friend request accepted!");
@@ -43,11 +42,12 @@ const RequestList = () => {
   return (
     <div className="space-y-2">
       {requests.map((request) => {
+        console.log(request);
         return (
           <UserCard
             userId={request._id}
             key={request.id}
-            username={request.sender.username}
+            fullName={request.sender.username}
             status={request.status} // need to implement
           >
             <button

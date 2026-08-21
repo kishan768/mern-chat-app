@@ -33,9 +33,10 @@ const UserList = () => {
       {users.map((user) => {
         return (
           <UserCard
+            profilePic={user.profilePic}
             userId={user._id}
             key={user._id}
-            username={user.username}
+            fullName={user.fullName}
             status={user.status}
           >
             {user.status === "Request Sent" ? (

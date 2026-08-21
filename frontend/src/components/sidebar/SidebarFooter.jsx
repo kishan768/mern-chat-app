@@ -21,7 +21,7 @@ const SidebarFooter = () => {
           </div>
         </div>
         <div>
-          <p className="font-semibold">{authUser?.username || "Guest"}</p>
+          <p className="font-semibold">{authUser?.fullName || "Guest"}</p>
 
           <p className="text-xs text-success">Online</p>
         </div>

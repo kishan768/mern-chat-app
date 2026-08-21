@@ -18,12 +18,12 @@ const ChatHeader = ({ selectedUser, isTyping, setSelectedUser }) => {
       <div className="flex-1 flex items-center gap-3">
         <Avatar
           src={selectedUser.profilePic}
-          alt={selectedUser.username}
+          alt={selectedUser.fullName}
           size="lg"
           online={isOnline}
         />
         <div>
-          <h2 className="font-semibold">{selectedUser.username}</h2>
+          <h2 className="font-semibold">{selectedUser.fullName}</h2>
           {isTyping ? (
             <p className="text-xs text-success">typing...</p>
           ) : (

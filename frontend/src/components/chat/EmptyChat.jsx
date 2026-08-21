@@ -8,7 +8,7 @@ const EmptyChat = () => {
       </div>
       <h2 className="text-3xl font-bold">Welcome to ChatApp</h2>
       <p className="mt-3 max-w-md text-base-content/70">
-        Select a friend from the sidebar to start chatting.
+        Select a friend from the friends to start chatting.
       </p>
     </div>
   );
