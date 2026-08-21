@@ -14,6 +14,7 @@ export const loader = async () => {
       customFetch.get("/users"),
       customFetch.get("/users/friends/request"),
     ]);
+    // console.log(requestRes);
     return {
       friends: friendsRes.data[0].friends || [],
       users: usersRes.data,
