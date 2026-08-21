@@ -1,12 +1,9 @@
-import { useLoaderData } from "react-router-dom";
 import EmptyState from "../EmptyState";
 import UserCard from "./UserCard";
 import { FaUsers, FaUserPlus } from "react-icons/fa";
 import { customFetch } from "../../utils/Utils";
 import toast from "react-hot-toast";
-const UserList = () => {
-  const { users } = useLoaderData();
-  // console.log(friends);
+const UserList = ({ users }) => {
   if (users.length < 1) {
     return (
       <EmptyState

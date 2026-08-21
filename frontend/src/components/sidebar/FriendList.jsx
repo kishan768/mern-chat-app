@@ -1,11 +1,8 @@
-import { useLoaderData } from "react-router-dom";
 import UserCard from "./UserCard";
 import EmptyState from "../EmptyState";
 import { FaUserFriends } from "react-icons/fa";
 
-const FriendList = ({ handleSelectUser, unreadMessages }) => {
-  const { friends } = useLoaderData();
-
+const FriendList = ({ handleSelectUser, unreadMessages, friends }) => {
   if (friends.length < 1) {
     return (
       <EmptyState
