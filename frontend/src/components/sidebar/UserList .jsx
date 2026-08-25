@@ -3,7 +3,55 @@ import UserCard from "./UserCard";
 import { FaUsers, FaUserPlus } from "react-icons/fa";
 import { customFetch } from "../../utils/Utils";
 import toast from "react-hot-toast";
-const UserList = ({ users }) => {
+import { useLoaderData } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { loader } from "../../pages/home/Home";
+const UserList = () => {
+  const { users: initialUsers, hasMoreUsers } = useLoaderData();
+  const [users, setUsers] = useState(initialUsers);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(hasMoreUsers);
+  const [loading, setLoading] = useState(false);
+  const loaderRef = useRef(null);
+  // console.log(loaderRef.current);
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+
+      if (entry.isIntersecting) {
+        loadMoreUsers();
+      }
+    });
+
+    const currentLoader = loaderRef.current;
+
+    if (currentLoader) {
+      observer.observe(currentLoader);
+    }
+
+    return () => observer.disconnect();
+  }, [hasMore, loading, page]);
+
+  const loadMoreUsers = async () => {
+    if (loading || !hasMore) return;
+    try {
+      setLoading(true);
+      const nextPage = page + 1;
+      const response = await customFetch.get(
+        `/users?page=${nextPage}&limit=20`,
+      );
+      const { users: newUsers, hasMore: moreUsers } = response.data;
+      setUsers((prev) => [...prev, ...newUsers]);
+      setLoading(false);
+      setPage(nextPage);
+      setHasMore(moreUsers);
+    } catch (error) {
+      toast.error(error.response?.data?.msg || "Failed to load more users");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (users.length < 1) {
     return (
       <EmptyState
@@ -52,6 +100,13 @@ const UserList = ({ users }) => {
           </UserCard>
         );
       })}
+      {/* Invisible element used to detect bottom */}
+      {hasMore && (
+        <div ref={loaderRef} className="flex justify-center py-4">
+          {loading && <span className="loading loading-spinner loading-sm" />}
+          {/* <span className="loading loading-spinner loading-sm" /> */}
+        </div>
+      )}
     </div>
   );
 };

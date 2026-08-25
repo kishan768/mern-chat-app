@@ -4,15 +4,31 @@ import FriendRequest from "../models/user.friendRequest.model.js";
 import User from "../models/user.model.js";
 import { getReceiverSocketId, io } from "../socket/socket.js";
 
-export const getUsersForSidebar = async (req, res) => {
+export const getAllUsers = async (req, res) => {
   const logedInUserId = req.user._id;
 
+  const page = Number(req.query.page) || 1;
+  const limit = Number(req.query.limit) || 20;
+  // console.log(page, limit);
+  let skip = (page - 1) * limit;
+
   const loggedInUser = await User.findById(logedInUserId).select("friends");
-  // nin means not in means not include logedin user and all friend ,...logggedInuser.friend extract all friend
+
+  // nin means {not in} means not include logedin user and all friend ,...logggedInuser.friend extract all friend
   const filterUsers = await User.find({
     _id: { $nin: [logedInUserId, ...loggedInUser.friends] },
-  }).select("-password");
-  res.status(StatusCodes.OK).json(filterUsers);
+  })
+    .select("-password")
+    .skip(skip)
+    .limit(limit + 1);
+
+  const hasMore = filterUsers.length > limit;
+  if (hasMore) {
+    filterUsers.pop();
+  }
+  res
+    .status(StatusCodes.OK)
+    .json({ users: filterUsers, page, hasMore: filterUsers.length === limit });
 };
 export const getCurrectUser = async (req, res) => {
   res.status(StatusCodes.OK).json({ user: req.user });

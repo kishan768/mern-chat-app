@@ -10,7 +10,7 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: ["https://chat-app-mern-1.vercel.app"],
+    origin: ["http://localhost:3000"],
     methods: ["GET", "POST", "PATCH", "DELETE"],
     credentials: true,
   },
@@ -111,6 +111,7 @@ io.on("connection", (socket) => {
   //socket.on is used to listen to a specific event . can be used both on server and client side
   socket.on("disconnect", () => {
     // console.log("user disconnected", socket.id);
+    // Check: Is this old socket still the current socket?
     if (userSocketMp[userId] === socket.id) {
       delete userSocketMp[userId];
     }

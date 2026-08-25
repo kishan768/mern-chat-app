@@ -6,12 +6,12 @@ import {
   getAllFriends,
   getCurrectUser,
   getPendingRequest,
-  getUsersForSidebar,
+  getAllUsers,
   sendFriendRequest,
 } from "../controllers/user.controller.js";
 const router = express.Router();
 
-router.get("/", protectRoute, getUsersForSidebar);
+router.get("/", protectRoute, getAllUsers);
 router.get("/me", protectRoute, getCurrectUser);
 router.get("/friends", protectRoute, getAllFriends);
 router.post("/friends/request", protectRoute, sendFriendRequest);
