@@ -32,6 +32,20 @@ A full-stack real-time chat application built with the MERN stack, featuring aut
 - ⚡ Optimized performance with lazy loading, code splitting, and caching strategies  
 
 
+---
+
+<img width="1904" height="934" alt="image" src="https://github.com/user-attachments/assets/0a8debef-0dad-48eb-a8c7-bcde851d423d" />
+
+
+<img width="1858" height="836" alt="image" src="https://github.com/user-attachments/assets/ce499ed3-674f-43d6-a60d-30e575306b49" />
+
+
+<img width="1879" height="813" alt="image" src="https://github.com/user-attachments/assets/e55a5416-7f87-4349-83fb-bace33d9c5be" />
+
+
+
+
+---
 
 ## ⚙️ Installation
 Clone the repository and install dependencies:
