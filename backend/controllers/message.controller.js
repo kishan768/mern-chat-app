@@ -3,10 +3,17 @@ import NotFoundError from "../errors/not-found.js";
 import Conversation from "../models/conversation.model.js";
 import Message from "../models/message.model.js";
 import { getReceiverSocketId, io } from "../socket/socket.js";
+import BadRequestError from "../errors/bad-request.js";
 
 export const sendMessage = async (req, res) => {
   const { message } = req.body;
 
+  if (!message?.trim()) {
+    throw new BadRequestError("Message cannot be empty");
+  }
+  if (message.length > 5000) {
+    throw new BadRequestError("Message is too long");
+  }
   const { id: receiverId } = req.params;
   const senderId = req.user._id;
   let conversation = await Conversation.findOne({

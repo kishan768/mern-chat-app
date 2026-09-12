@@ -7,6 +7,7 @@ const SocketContext = createContext();
 export const useSocket = () => {
   return useContext(SocketContext);
 };
+4;
 
 export const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
@@ -18,7 +19,7 @@ export const SocketProvider = ({ children }) => {
     if (!authUser) {
       return;
     }
-    const socketInstance = io("http://localhost:3000  ", {
+    const socketInstance = io("https://chat-app-backend-weq0.onrender.com", {
       query: {
         userId: authUser._id,
       },

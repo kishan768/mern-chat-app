@@ -5,16 +5,19 @@ const FriendRequestSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
     required: true,
+    index: true,
   },
   receiver: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
     required: true,
+    index: 1,
   },
   status: {
     type: String,
     emun: ["pending", "accept", "decline"],
     default: "pending",
+    index: true,
   },
 });
 

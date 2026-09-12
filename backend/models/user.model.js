@@ -12,20 +12,34 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, "please provide username"],
       unique: true,
+      index: true,
     },
     password: {
       type: String,
-      required: [true, "please provide password"],
       minlength: 6,
+      required: function () {
+        return this.authProvider === "local";
+      },
     },
     gender: {
       type: String,
-      required: true,
       enum: ["male", "female"],
+      required: function () {
+        return this.authProvider === "local";
+      },
     },
     profilePic: {
       type: String,
       default: "",
+    },
+    authProvider: {
+      type: String,
+      enum: ["local", "google"],
+      default: "local",
+    },
+    providerId: {
+      type: String,
+      index: true,
     },
     friends: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }], // Friend list
   },

@@ -40,7 +40,6 @@ const RequestList = ({ requests }) => {
   return (
     <div className="space-y-2">
       {requests.map((request) => {
-        console.log(request);
         return (
           <UserCard
             userId={request._id}

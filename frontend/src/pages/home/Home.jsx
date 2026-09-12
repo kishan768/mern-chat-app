@@ -19,6 +19,7 @@ export const loader = async () => {
       users: usersRes.data?.users || [],
       requests: requestRes.data?.requests || [],
       hasMoreUsers: usersRes.data.hasMore,
+      nextCursor: usersRes.data.nextCursor,
     };
   } catch (error) {
     console.log(error);
@@ -31,6 +32,7 @@ const Home = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   // console.log("selectedUser", selectedUser);
   const [unreadMessages, setUnreadMessages] = useState({});
+
   const handleSelectUser = (user) => {
     setSelectedUser(user);
     setUnreadMessages((prev) => {

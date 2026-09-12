@@ -8,8 +8,8 @@ const SearchBar = () => {
         type="text"
         className="grow "
         placeholder="search friends..."
-        name=""
-        id=""
+        name="search"
+        id="search"
       />
     </label>
   );

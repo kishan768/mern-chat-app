@@ -2,6 +2,7 @@ import { Form, redirect } from "react-router-dom";
 import { FormInput, NavlinkBtn, SubmitBtn } from "../../components";
 import { customFetch } from "../../utils/Utils";
 import toast from "react-hot-toast";
+import GoogleLoginButton from "../../components/GoogleLoginButton";
 export const loader = async () => {
   try {
     const resp = await customFetch.get("/users/me");
@@ -55,6 +56,11 @@ const Login = () => {
               <NavlinkBtn to="/signup" text="Don't have an account ?" />
             </div>
             <SubmitBtn text="login" />
+            <div className="divider">OR</div>
+
+            <div className="flex justify-center">
+              <GoogleLoginButton />
+            </div>
           </fieldset>
         </Form>
       </div>

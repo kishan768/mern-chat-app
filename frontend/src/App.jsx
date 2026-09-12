@@ -1,7 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
 import Home, { loader as homeLoader } from "./pages/home/Home";
-
 import Login, {
   loader as loginLoader,
   action as loginAction,

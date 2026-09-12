@@ -5,46 +5,45 @@ import { customFetch } from "../../utils/Utils";
 import toast from "react-hot-toast";
 import { useLoaderData } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
-import { loader } from "../../pages/home/Home";
 const UserList = () => {
-  const { users: initialUsers, hasMoreUsers } = useLoaderData();
+  const { users: initialUsers, hasMoreUsers, nextCursor } = useLoaderData();
   const [users, setUsers] = useState(initialUsers);
-  const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(hasMoreUsers);
+  const [next, setNext] = useState(nextCursor);
   const [loading, setLoading] = useState(false);
   const loaderRef = useRef(null);
-  // console.log(loaderRef.current);
   useEffect(() => {
+    //3rd part   Create a watcher
     const observer = new IntersectionObserver((entries) => {
+      // Get the watched element's information
       const entry = entries[0];
-
-      if (entry.isIntersecting) {
+      //  If loader is visible
+      if (entry.isIntersecting && hasMore && !loading) {
         loadMoreUsers();
       }
     });
-
+    // 1st part   // Get loader DOM element
     const currentLoader = loaderRef.current;
-
+    // console.log(currentLoader);
     if (currentLoader) {
+      // Start watching it 2nd part
       observer.observe(currentLoader);
     }
 
     return () => observer.disconnect();
-  }, [hasMore, loading, page]);
+  }, [hasMore, loading]);
 
   const loadMoreUsers = async () => {
     if (loading || !hasMore) return;
     try {
       setLoading(true);
-      const nextPage = page + 1;
-      const response = await customFetch.get(
-        `/users?page=${nextPage}&limit=20`,
-      );
-      const { users: newUsers, hasMore: moreUsers } = response.data;
+      const response = await customFetch.get(`/users?cursor=${next}`);
+      const { users: newUsers, hasMore, nextCursor } = response.data;
+      console.log("hasMore", hasMore);
       setUsers((prev) => [...prev, ...newUsers]);
       setLoading(false);
-      setPage(nextPage);
-      setHasMore(moreUsers);
+      setNext(nextCursor);
+      setHasMore(hasMore);
     } catch (error) {
       toast.error(error.response?.data?.msg || "Failed to load more users");
     } finally {
@@ -104,7 +103,6 @@ const UserList = () => {
       {hasMore && (
         <div ref={loaderRef} className="flex justify-center py-4">
           {loading && <span className="loading loading-spinner loading-sm" />}
-          {/* <span className="loading loading-spinner loading-sm" /> */}
         </div>
       )}
     </div>

@@ -13,6 +13,8 @@ import cors from "cors";
 import { app, server } from "./socket/socket.js";
 
 import notFoundMiddleware from "./middleware/not-found.js";
+import rateLimitter from "express-rate-limit";
+import { requestTimer } from "./middleware/requestTimer .js";
 const PORT = process.env.PORT || 5000;
 
 const __dirname = path.resolve();
@@ -22,11 +24,23 @@ dotenv.config();
 app.use(cors());
 app.use(express.json());
 app.use(cookieParser(process.env.JWT_SECRET)); //cookie parser middleware
+app.use(
+  rateLimitter({
+    windowMs: 15 * 60 * 1000, //15 minute
+    limit: 100,
+    message: {
+      success: false,
+      message: "Too many requests try again later",
+    },
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+  }),
+);
 
+// app.use(requestTimer);
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/users", userRoutes);
-
 // app.use(express.static(path.join(__dirname, "/frontend/dist")));
 // app.use("/", (req, res) => {
 //   console.log(req.signedCookies);

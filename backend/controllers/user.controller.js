@@ -7,51 +7,63 @@ import { getReceiverSocketId, io } from "../socket/socket.js";
 export const getAllUsers = async (req, res) => {
   const logedInUserId = req.user._id;
 
-  const page = Number(req.query.page) || 1;
   const limit = Number(req.query.limit) || 20;
-  // console.log(page, limit);
-  let skip = (page - 1) * limit;
 
-  const loggedInUser = await User.findById(logedInUserId).select("friends");
+  const cursor = req.query.cursor;
 
-  // nin means {not in} means not include logedin user and all friend ,...logggedInuser.friend extract all friend
-  const filterUsers = await User.find({
-    _id: { $nin: [logedInUserId, ...loggedInUser.friends] },
-  })
-    .select("-password")
-    .skip(skip)
+  const loggedInUserFriend = await User.findOne({ _id: logedInUserId }).select(
+    "friends",
+  );
+
+  let query = {
+    _id: { $nin: [logedInUserId, ...loggedInUserFriend.friends] },
+  };
+
+  if (cursor) {
+    query._id.$lt = cursor;
+  }
+
+  const filterUsers = await User.find(query)
+    .select("fullName profilePic")
+    .sort({ _id: -1 })
     .limit(limit + 1);
 
   const hasMore = filterUsers.length > limit;
   if (hasMore) {
     filterUsers.pop();
   }
-  res
-    .status(StatusCodes.OK)
-    .json({ users: filterUsers, page, hasMore: filterUsers.length === limit });
+  const nextCursor = hasMore ? filterUsers[filterUsers.length - 1]._id : null;
+  res.status(StatusCodes.OK).json({
+    users: filterUsers,
+    nextCursor,
+    hasMore,
+  });
 };
 export const getCurrectUser = async (req, res) => {
   res.status(StatusCodes.OK).json({ user: req.user });
 };
+
 export const getAllFriends = async (req, res) => {
   const logedInUserId = req.user._id;
   const filterUsers = await User.find({ _id: logedInUserId })
     .select("-password")
-    .populate("friends", "-password");
-
+    .populate("friends", "fullName profilePic")
+    .lean();
   res.status(StatusCodes.OK).json(filterUsers);
 };
 
 export const sendFriendRequest = async (req, res) => {
   const { receiver: receiverId } = req.body;
   const senderId = req.user._id;
-
-  if (senderId === receiverId) {
+  if (!senderId || !receiverId) {
+    throw new NotFoundError("User not found");
+  }
+  if (senderId.toString() === receiverId.toString()) {
     throw new BadRequestError("You can't add yourself as a friend.");
   }
-  const sender = await User.findById(senderId);
-  const receiver = await User.findById(receiverId);
-  if (!senderId || !receiverId) {
+  const sender = await User.findOne({ _id: senderId });
+  const receiver = await User.findOne({ _id: receiverId });
+  if (!sender || !receiver) {
     throw new NotFoundError("User not found");
   }
 
@@ -77,11 +89,6 @@ export const sendFriendRequest = async (req, res) => {
     sender: senderId,
     receiver: receiverId,
   });
-  // const friendRequest = new FriendRequest({
-  //   receiver: receiverId,
-  //   sender: senderId,
-  // });
-  // await friendRequest.save();
 
   //socket nottification
   const senderSocketId = getReceiverSocketId(receiverId);

@@ -2,7 +2,7 @@ import { Server } from "socket.io";
 import http from "http";
 
 import express from "express";
-import { PeerServer } from "peer";
+// import { PeerServer } from "peer";
 import Message from "../models/message.model.js";
 
 const app = express();
@@ -10,7 +10,7 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:3000"],
+    origin: ["https://chat-app-mern-1.vercel.app"],
     methods: ["GET", "POST", "PATCH", "DELETE"],
     credentials: true,
   },
@@ -18,7 +18,7 @@ const io = new Server(server, {
 
 //creating a peerJs server
 
-const peerServer = PeerServer({ port: 9000, path: "/" });
+// const peerServer = PeerServer({ port: 9000, path: "/" });
 
 export const getReceiverSocketId = (receiverId) => {
   return userSocketMp[receiverId];

@@ -11,7 +11,7 @@ import {
 import { useLoaderData } from "react-router-dom";
 
 const Sidebar = ({ handleSelectUser, unreadMessages }) => {
-  const [activeTab, setActiveTab] = useState("friends");
+  const [activeTab, setActiveTab] = useState("users");
   const { requests, friends } = useLoaderData();
 
   return (
@@ -32,6 +32,7 @@ const Sidebar = ({ handleSelectUser, unreadMessages }) => {
         />
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-2">
+        {activeTab === "users" && <UserList />}
         {activeTab === "friends" && (
           <FriendList
             friends={friends}
@@ -39,7 +40,6 @@ const Sidebar = ({ handleSelectUser, unreadMessages }) => {
             unreadMessages={unreadMessages}
           />
         )}
-        {activeTab === "users" && <UserList />}
         {activeTab === "requests" && <RequestList requests={requests} />}
       </div>
 

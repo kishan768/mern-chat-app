@@ -13,7 +13,7 @@ const ChatWindow = ({ selectedUser, setUnreadMessages, setSelectedUser }) => {
     if (!selectedUser) return;
 
     const getMessage = async () => {
-      const { data } = await customFetch.get(`/messages/${selectedUser._id}`);
+      const { data } = await customFetch.get(`/messages/${selectedUser?._id}`);
       setMessages(data);
     };
     getMessage();
@@ -74,14 +74,14 @@ const ChatWindow = ({ selectedUser, setUnreadMessages, setSelectedUser }) => {
   useEffect(() => {
     if (!socket || !selectedUser) return;
     socket.emit("markMessagesAsSeen", {
-      senderId: selectedUser._id,
+      senderId: selectedUser?._id,
     });
   }, [socket, selectedUser]);
   //render for get notify message seen
 
   const handleSend = async (text) => {
     const { data } = await customFetch.post(
-      `/messages/send/${selectedUser._id}`,
+      `/messages/send/${selectedUser?._id}`,
       { message: text },
     );
     // console.log(data);
